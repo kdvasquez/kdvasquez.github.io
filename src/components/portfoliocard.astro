@@ -11,13 +11,14 @@ export interface Props {
   date: string;
   period?: string;
   description: string;
-  url: string;
+  url?: string;
   imageUrl: string;
   tags: string[];
+  type?: string;
   featured?: boolean;
 }
 
-const { image, body, title, date, period, description, url, imageUrl, tags } =
+const { image, body, title, date, period, description, url = "", imageUrl, tags, type } =
   Astro.props;
 const isExternal = /^(https?:)?\/\//.test(url);
 const hasCustomUrl = url.trim().length > 0;
@@ -43,10 +44,18 @@ const imageMeta = imageUrl ? await images[imageUrl]() : null;
 if ((image || !body) && !imageMeta) throw new Error(`Image required for ${title}`);
 const href = !body ? (hasCustomUrl ? url : imageMeta!.default.src) : url;
 const opensNewTab = isExternal || !body;
+// A text card with no url (e.g. private course code) renders as a plain, non-clickable box.
+const isLink = !body || hasCustomUrl;
+const Wrapper = isLink ? "a" : "div";
 ---
 
-<article class="card">
-  <a class="cardlink" href={href} target={opensNewTab ? '_blank' : undefined} rel={opensNewTab ? 'noreferrer' : undefined}>
+<article class:list={["card", { "no-link": !isLink }]}>
+  <Wrapper
+    class="cardlink"
+    href={isLink ? href : undefined}
+    target={isLink && opensNewTab ? '_blank' : undefined}
+    rel={isLink && opensNewTab ? 'noreferrer' : undefined}
+  >
     <div class="content">
       {body ? (
         <div class="card-content">
@@ -58,7 +67,7 @@ const opensNewTab = isExternal || !body;
           <div class="text">
             <div class="header">
               <h3 class="title">{title}</h3>
-              <span class="date">{formatDate}</span>
+              <span class="date">{type ? `${type} · ${formatDate}` : formatDate}</span>
             </div>
             <p class="description">{description}</p>
             <ButtonBar>
@@ -79,7 +88,7 @@ const opensNewTab = isExternal || !body;
         </div>
       )}
     </div>
-  </a>
+  </Wrapper>
 </article>
 
 <style lang="scss">
@@ -96,6 +105,11 @@ const opensNewTab = isExternal || !body;
   .card:active {
     transform: scale(0.98);
     transition: 0.3s;
+  }
+
+  .card.no-link:hover,
+  .card.no-link:active {
+    transform: none;
   }
 
   .cardlink {

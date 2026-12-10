@@ -7,7 +7,8 @@ import PortfolioCard from "@components/portfoliocard.astro";
 import Footer from "@components/footer.astro";
 import data from "@data/portfolio.json";
 
-const categories = ['featured', 'all', 'software', 'hardware', 'research'];
+const categories = ['featured', 'all', 'web', 'ios', 'systems', 'hardware', 'research'];
+const labels: Record<string, string> = { ios: 'iOS' };
 ---
 
 <PageLayout>
@@ -31,18 +32,18 @@ const categories = ['featured', 'all', 'software', 'hardware', 'research'];
             data-active={category === 'featured' ? 'true' : 'false'}
           >
             {category === 'featured' && <span class="star">⭐</span>}
-            {category}
+            {labels[category] ?? category}
           </button>
         ))}
       </div>
 
       <!-- Portfolio Grid -->
       <div class="grid">
-        {data.map(({ image, body, title, date, period, description, url, imageUrl, tags, portfolio, featured }) => (
+        {data.map(({ image, body, title, date, period, description, url, imageUrl, tags, portfolio, featured, category, type }: any) => (
           portfolio && (
             <div
               class="grid-item"
-              data-tags={tags.join(' ')}
+              data-category={(category || '').toLowerCase()}
               data-featured={featured || false}
               style={!featured ? 'display: none;' : ''}
             >
@@ -53,7 +54,7 @@ const categories = ['featured', 'all', 'software', 'hardware', 'research'];
                     <span>featured</span>
                   </div>
                 )}
-                <PortfolioCard {image} {body} {title} {date} {period} {description} {url} {imageUrl} {tags} />
+                <PortfolioCard {image} {body} {title} {date} {period} {description} {url} {imageUrl} {tags} {type} />
               </div>
             </div>
           )
@@ -214,7 +215,7 @@ const categories = ['featured', 'all', 'software', 'hardware', 'research'];
       }
 
       gridItems.forEach((item) => {
-        const tags = item.getAttribute('data-tags') || '';
+        const category = item.getAttribute('data-category') || '';
         const isFeatured = item.getAttribute('data-featured') === 'true';
 
         const shouldShow =
@@ -222,7 +223,7 @@ const categories = ['featured', 'all', 'software', 'hardware', 'research'];
             ? true
             : filter === 'featured'
               ? isFeatured
-              : tags.includes(filter);
+              : category === filter;
 
         item.style.display = shouldShow ? '' : 'none';
         item.classList.toggle('hidden', !shouldShow);

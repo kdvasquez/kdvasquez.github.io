@@ -1,29 +1,21 @@
-[  
+[
   {
     "image": true,
     "body": true,
-    "title": "The SCavenger",
-    "date": "2025-04-30",
-    "description": "Sensor-driven embedded puzzle game built into a physical journal for Senior Capstone",
-    "url": "/projects/scavenger",
-    "imageUrl": "/src/assets/portfolio/scavenger-team.jpg",
-    "tags": ["hardware", "C", "AVR", "sensors"],
-    "portfolio": true,
-    "featured": true
-  }, 
-  {
-    "image": true,
-    "body": true,
-    "title": "Platia Office Web",
+    "title": "Platia Pay",
     "date": "",
-    "period": "Sep 2025 - Mar 2026",
-    "description": "Modernizing a financial operations dashboard without leaving its existing workflows behind",
-    "url": "/projects/office",
-    "imageUrl": "/src/assets/portfolio/office.png",
+    "period": "Mar 2026 - Sep 2026",
+    "description": "Connecting merchant and acquirer admin web apps to financial workflows and automated releases",
+    "url": "/projects/merchant",
+    "imageUrl": "/src/assets/portfolio/merchant.png",
+    "category": "Web",
+    "type": "Internship",
     "tags": [
-      "software",
-      "internship",
-      "case study"
+      "Angular",
+      "TypeScript",
+      "REST APIs",
+      "CI/CD",
+      "Cloudflare Workers"
     ],
     "portfolio": true,
     "featured": true
@@ -36,7 +28,13 @@
     "description": "Full-stack church website with automated Google Calendar events, Facebook livestream links, embedded videos, and email support through Netlify.",
     "url": "https://iddpmisoledad.netlify.app/",
     "imageUrl": "/src/assets/portfolio/church.png",
-    "tags": ["software", "JavaScript", "AI", "Google Calendar API"],
+    "category": "Web",
+    "type": "Client",
+    "tags": [
+      "JavaScript",
+      "Google Calendar API",
+      "Netlify"
+    ],
     "portfolio": true,
     "featured": false
   },
@@ -48,36 +46,14 @@
     "description": "AI-powered iOS learning app for multiplication practice and reading comprehension",
     "url": "/projects/mindspark",
     "imageUrl": "/src/assets/portfolio/mindspark1.png",
-    "tags": ["software", "SwiftUI", "AI", "iOS"],
-    "portfolio": true,
-    "featured": true
-  },
-  {
-    "image": true,
-    "body": true,
-    "title": "Platia Pay",
-    "date": "",
-    "period": "Mar 2026 - Present",
-    "description": "Connecting merchant and acquirer admin web apps to financial workflows and automated releases",
-    "url": "/projects/merchant",
-    "imageUrl": "/src/assets/portfolio/merchant.png",
+    "category": "iOS",
+    "type": "Personal",
     "tags": [
-      "software",
-      "internship",
-      "case study"
+      "Swift",
+      "SwiftUI",
+      "Claude API",
+      "XCTest"
     ],
-    "portfolio": true,
-    "featured": true
-  },
-  {
-    "image": true,
-    "body": true,
-    "title": "WanderPost",
-    "date": "2025-05-01",
-    "description": "iOS app for turning travel photos into digital postcards with location tracking",
-    "url": "/projects/wanderpost",
-    "imageUrl": "/src/assets/portfolio/wanderpost-cover.png",
-    "tags": ["software", "SwiftUI", "Firebase", "iOS"],
     "portfolio": true,
     "featured": true
   },
@@ -89,9 +65,73 @@
     "description": "Personal portfolio website built with Astro and SCSS",
     "url": "/projects/portfolio",
     "imageUrl": "/src/assets/portfolio/portfolio.png",
-    "tags": ["software", "Astro", "SCSS", "TypeScript"],
+    "category": "Web",
+    "type": "Personal",
+    "tags": [
+      "Astro",
+      "TypeScript",
+      "SCSS"
+    ],
     "portfolio": true,
     "featured": false
+  },
+  {
+    "image": true,
+    "body": true,
+    "title": "Platia Office Web",
+    "date": "2026-03-01",
+    "period": "Sep 2025 - Mar 2026",
+    "description": "Modernizing a financial operations dashboard without leaving its existing workflows behind",
+    "url": "/projects/office",
+    "imageUrl": "/src/assets/portfolio/office.png",
+    "category": "Web",
+    "type": "Internship",
+    "tags": [
+      "Angular",
+      "TypeScript",
+      "Tailwind CSS",
+      "Docker"
+    ],
+    "portfolio": true,
+    "featured": true
+  },
+  {
+    "image": true,
+    "body": true,
+    "title": "The SCavenger",
+    "date": "2025-04-30",
+    "description": "Sensor-driven embedded puzzle game built into a physical journal for Senior Capstone",
+    "url": "/projects/scavenger",
+    "imageUrl": "/src/assets/portfolio/scavenger-team.jpg",
+    "category": "Hardware",
+    "type": "Capstone",
+    "tags": [
+      "C",
+      "AVR",
+      "I²C sensors",
+      "GPS"
+    ],
+    "portfolio": true,
+    "featured": false
+  },
+  {
+    "image": true,
+    "body": true,
+    "title": "WanderPost",
+    "date": "2025-05-01",
+    "description": "iOS app for turning travel photos into digital postcards with location tracking",
+    "url": "/projects/wanderpost",
+    "imageUrl": "/src/assets/portfolio/wanderpost-cover.png",
+    "category": "iOS",
+    "type": "Personal",
+    "tags": [
+      "Swift",
+      "SwiftUI",
+      "Firebase",
+      "MapKit"
+    ],
+    "portfolio": true,
+    "featured": true
   },
   {
     "image": true,
@@ -101,7 +141,13 @@
     "description": "Version control and collaborative development exercises",
     "url": "https://github.com/kdvasquez/git450",
     "imageUrl": "/src/assets/portfolio/github450.png",
-    "tags": ["software", "C++", "TCP/UDP", "Git"],
+    "category": "Systems",
+    "type": "Class",
+    "tags": [
+      "C++",
+      "TCP/UDP",
+      "Networking"
+    ],
     "portfolio": true,
     "featured": false
   },
@@ -113,7 +159,12 @@
     "description": "Interactive storytelling experience built with web technologies",
     "url": "https://github.com/livia-tseng/Story-Portal",
     "imageUrl": "/src/assets/portfolio/polar-express.jpeg",
-    "tags": ["software", "JavaScript", "interactive design", "frontend"],
+    "category": "Web",
+    "type": "Class",
+    "tags": [
+      "JavaScript",
+      "HTML/CSS"
+    ],
     "portfolio": true,
     "featured": false
   },
@@ -125,7 +176,13 @@
     "description": "Pet adoption platform connecting animals with potential adopters",
     "url": "https://github.com/kdvasquez/itp303-projects/blob/main/final_project/README.md",
     "imageUrl": "/src/assets/portfolio/pawleeze.png",
-    "tags": ["software", "PHP", "MySQL", "full-stack"],
+    "category": "Web",
+    "type": "Class",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "Full stack"
+    ],
     "portfolio": true,
     "featured": false
   },
@@ -137,31 +194,46 @@
     "description": "Hand-built electric guitar from cigar box with custom electronics",
     "url": "https://drive.google.com/file/d/1aGJO0p1SrrUMA_kyPCw_rlCexkedtbb-/view?usp=drive_link",
     "imageUrl": "/src/assets/portfolio/eguitar.png",
-    "tags": ["hardware", "electronics", "fabrication"],
+    "category": "Hardware",
+    "type": "Class",
+    "tags": [
+      "Electronics",
+      "Fabrication"
+    ],
     "portfolio": true,
     "featured": false
   },
   {
     "image": true,
     "body": false,
-    "title": "IFORE 2023 Research Poster",
+    "title": "IFoRE 2023 Research Poster",
     "date": "2023-08-25",
-    "description": "IFORE 2023 research poster on ChatGPT Model 3.5's ability to solve system of linear equation",
+    "description": "Poster evaluating GPT-3.5's ability to solve systems of linear equations for AI-driven personalized learning",
     "url": "/portfolio-images/research-2023poster.png",
     "imageUrl": "/src/assets/portfolio/research-2023poster.png",
-    "tags": ["research", "AI", "GPT-3.5"],
+    "category": "Research",
+    "type": "Research",
+    "tags": [
+      "GPT-3.5",
+      "AI in education"
+    ],
     "portfolio": true,
     "featured": false
   },
   {
     "image": true,
     "body": false,
-    "title": "IFORE 2023 Abstract",
+    "title": "IFoRE 2023 Abstract",
     "date": "2023-08-25",
-    "description": "Abstract submission accepted for the IFORE 2023 research conference",
+    "description": "Research abstract accepted to the IFoRE 2023 Research Forum (USC ANRG Summer Research Academy)",
     "url": "/portfolio-images/abstract.png",
     "imageUrl": "/src/assets/portfolio/abstract.png",
-    "tags": ["research", "AI", "GPT-3"],
+    "category": "Research",
+    "type": "Research",
+    "tags": [
+      "GPT-3.5",
+      "AI in education"
+    ],
     "portfolio": true,
     "featured": false
   },
@@ -173,7 +245,12 @@
     "description": "Flappy Bird-style game implemented in Verilog on FPGA board",
     "url": "https://drive.google.com/file/d/1UTwfQwgB0PlRkHTkbqE0s3JX5mAF4NhX/view?usp=drive_link",
     "imageUrl": "/src/assets/portfolio/flappy-square-cover.jpeg",
-    "tags": ["hardware", "Verilog", "FPGA", "game design"],
+    "category": "Hardware",
+    "type": "Class",
+    "tags": [
+      "Verilog",
+      "FPGA"
+    ],
     "portfolio": true,
     "featured": false
   },
@@ -185,7 +262,12 @@
     "description": "Collection of early web development projects and design exercises",
     "url": "https://uscwebdev.github.io/itp104-submissions-tinkerpinky10/",
     "imageUrl": "/src/assets/portfolio/web-dev-designs.jpeg",
-    "tags": ["software", "HTML/CSS", "JavaScript", "frontend"],
+    "category": "Web",
+    "type": "Class",
+    "tags": [
+      "HTML/CSS",
+      "JavaScript"
+    ],
     "portfolio": true,
     "featured": false
   },
@@ -194,10 +276,15 @@
     "body": true,
     "title": "Parking Sensor",
     "date": "2023-05-03",
-    "description": "Ultrasonic parking distance sensor with visual and audio feedback; available upon request",
+    "description": "Ultrasonic parking distance sensor with visual and audio feedback. Code private per course policy.",
     "url": "https://www.youtube.com/watch?v=LysCf5mxK0s",
     "imageUrl": "/src/assets/portfolio/parking-sensor.png",
-    "tags": ["hardware", "RaspberryPI", "ultrasonic"],
+    "category": "Hardware",
+    "type": "Class",
+    "tags": [
+      "Raspberry Pi",
+      "Ultrasonic sensor"
+    ],
     "portfolio": true,
     "featured": false
   },
@@ -206,10 +293,15 @@
     "body": true,
     "title": "Data Structures & Algorithms Projects",
     "date": "2022-12-12",
-    "description": "Fully functional DSA projects repo link available by request",
-    "url": "https://github.com/kdvasquez/cs104-projects",
+    "description": "C++ data structures and algorithms projects. Code private per course policy.",
     "imageUrl": "/src/assets/portfolio/no-pic.png",
-    "tags": ["software", "C++", "Makefile"],
+    "category": "Systems",
+    "type": "Class",
+    "tags": [
+      "C++",
+      "Data structures",
+      "Make"
+    ],
     "portfolio": true,
     "featured": false
   },
@@ -218,10 +310,15 @@
     "body": true,
     "title": "Speedometer",
     "date": "2022-12-03",
-    "description": "Digital speedometer built with Arduino and sensors; available upon request",
-    "url": "https://github.com/kdvasquez/ee109_finalProject",
+    "description": "Digital speedometer built with Arduino and sensors. Code private per course policy.",
     "imageUrl": "/src/assets/portfolio/speedometer.jpg",
-    "tags": ["hardware", "Arduino", "embedded", "sensors"],
+    "category": "Hardware",
+    "type": "Class",
+    "tags": [
+      "Arduino",
+      "Embedded",
+      "Sensors"
+    ],
     "portfolio": true,
     "featured": false
   }
