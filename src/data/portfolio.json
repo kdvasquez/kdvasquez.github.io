@@ -11,7 +11,7 @@
     "category": "Web",
     "type": "Internship",
     "tags": [
-      "Angular",
+      "Svelte",
       "TypeScript",
       "REST APIs",
       "CI/CD",
@@ -90,6 +90,7 @@
       "Angular",
       "TypeScript",
       "Tailwind CSS",
+      "Angular Material",
       "Docker"
     ],
     "portfolio": true,
