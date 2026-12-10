@@ -7,8 +7,10 @@ import PortfolioCard from "@components/portfoliocard.astro";
 import Footer from "@components/footer.astro";
 import data from "@data/portfolio.json";
 
-const categories = ['featured', 'all', 'web', 'ios', 'systems', 'hardware', 'research'];
-const labels: Record<string, string> = { ios: 'iOS' };
+const categories = ['featured', 'all', 'software', 'hardware', 'research'];
+// Detailed categories in portfolio.json are grouped into the filter buttons above.
+const filterGroup: Record<string, string> = { web: 'software', ios: 'software', systems: 'software' };
+const labels: Record<string, string> = {};
 ---
 
 <PageLayout>
@@ -43,7 +45,7 @@ const labels: Record<string, string> = { ios: 'iOS' };
           portfolio && (
             <div
               class="grid-item"
-              data-category={(category || '').toLowerCase()}
+              data-category={filterGroup[(category || '').toLowerCase()] ?? (category || '').toLowerCase()}
               data-featured={featured || false}
               style={!featured ? 'display: none;' : ''}
             >
