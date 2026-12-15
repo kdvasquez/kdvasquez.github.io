@@ -243,7 +243,7 @@
     "body": true,
     "title": "Flappy Square",
     "date": "2023-12-02",
-    "description": "Flappy Bird-style game implemented in Verilog on FPGA board",
+    "description": "Flappy Bird-style game implemented in Verilog on FPGA board; code available upon request.",
     "url": "https://drive.google.com/file/d/1DxHKerdYvYQdotZuLXt0WaJUjCzshCk7/view?usp=sharing",
     "imageUrl": "/src/assets/portfolio/flappy-square-cover.jpeg",
     "category": "Hardware",
