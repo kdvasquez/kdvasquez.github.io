@@ -1,0 +1,165 @@
+---
+title: "How I Prepared for the AWS Cloud Practitioner Exam"
+publishDate: 2026-12-15
+description: "The resources I used, a cheat sheet of the main services, and what I’d do differently for the AWS Cloud Practitioner exam."
+permalink: "aws-cloud-practitioner"
+tags: ["engineering", "aws"]
+cover: "/src/assets/blog/aws/aws-cloud-practitioner.jpg"
+---
+
+Before I knew it, it was time to schedule the AWS Cloud Practitioner exam. So on November 29, 2026, early on a Sunday morning before church, I sat down and took it. I hadn't exactly learned my lesson about checking in early, but this time I didn't have to wait in a 30-minute queue. I'm not sure if it was the day or the time, but check-in was actually quick.
+
+## Quick Background
+
+If you're not coming from [Part 1 of my AWS Certification journey](/blog/aws-ai-practitioner), here's a bit about where I'm coming from. I have roughly a year of internship experience, mostly in frontend development. Understanding how the cloud, AI, and system design work is becoming more and more vital in software engineering. So I made use of the Pearson VUE promotion, where passing the AI Practitioner exam came with a free voucher for the Cloud Practitioner exam.
+
+## **Exam Overview**
+
+- **Format:** 90 minutes, 65 questions (multiple choice and multiple response)
+- **Scoring:** 50 questions are scored, and 15 are unscored. You won’t know which are unscored, so treat every question like it counts.
+- **Passing Score:** 700 on a scale of 100-1000 (pass/fail)
+- **Guessing:** There’s no penalty for guessing, and unanswered questions count as wrong. Never leave a question blank.
+- **Delivery:** Online proctored or at an in-person testing center. I chose online because it was more convenient for me, but in-person would have worked just as well.
+
+The exam covers four domains, weighted by percentage of the scored content:
+
+**Domain 1:** Cloud Concepts (24%)
+
+**Domain 2:** Security and Compliance (30%)
+
+**Domain 3:** Cloud Technology and Services (34%)
+
+**Domain 4:** Billing, Pricing, and Support (12%)
+
+## The Resources I Used
+
+1. AWS Skill Builder: [AWS Cloud Practitioner Essentials](https://skillbuilder.aws/learn/94T2BEN85A/aws-cloud-practitioner-essentials/8D79F3AVR7) 
+2. AWS Skill Builder: [AWS Cloud Quest](https://skillbuilder.aws/learn/FU5WCYVGKY/aws-cloud-quest-cloud-practitioner/JF9TKU68GT)
+3. An [Interactive Question Bank/Exam Set](https://awscertification.dorcher.com/) by [Anthony Rios](https://www.linkedin.com/in/anthonyriossanchez/), a Data Engineer at RIMAC
+
+I went through all 13 trainings from the free official learning plan, and answered all 100 practice problems from the question bank listed above. Note, Anthony Rios’ question bank defaults to Spanish, which you can translate using Google Translate (on the upper right-hand corner). It’ll often pop up asking you for what language to translate the page to.
+
+## Cheat Sheet
+
+#### Cloud Concepts
+
+- **6 benefits of cloud:** trade fixed expense for variable expense, benefit from massive economies of scale, stop guessing capacity, increase speed and agility, stop spending money running data centers, go global in minutes
+- **Deployment models:** Cloud, Hybrid, On-premises (private cloud)
+- **Global infrastructure:** **Regions** (geographic areas) → **Availability Zones** (one or more isolated data centers per Region) → **Edge Locations** (caching content close to users via CloudFront)
+- **Well-Architected Framework (6 pillars):** Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability
+
+#### Compute
+
+| Service | What it does |
+| --- | --- |
+| EC2 | Virtual servers in the cloud |
+| Lambda | Run code without managing servers (serverless) |
+| Elastic Beanstalk | Deploy apps; AWS handles the infrastructure |
+| ECS / EKS | Run containers (EKS = Kubernetes) |
+| Fargate | Serverless compute for containers |
+| Lightsail | Simple, low-cost virtual servers for small projects |
+| Auto Scaling | Add or remove EC2 instances based on demand |
+| Elastic Load Balancing | Distribute traffic across instances |
+
+**EC2 pricing:** On-Demand (flexible, no commitment) · Reserved Instances / Savings Plans (1–3 year commitment, big discount) · Spot (cheapest, can be interrupted) · Dedicated Hosts (physical server, compliance/licensing)
+
+#### Storage
+
+| Service | What it does |
+| --- | --- |
+| S3 | Object storage (files, backups, static websites) |
+| S3 Glacier | Low-cost archival storage |
+| EBS | Block storage attached to an EC2 instance |
+| EFS | Shared file storage for multiple instances |
+| Storage Gateway | Connect on-premises storage to AWS |
+| Snow Family | Physical devices for moving large data into AWS |
+
+#### Databases
+
+| Service | What it does |
+| --- | --- |
+| RDS | Managed relational databases (MySQL, PostgreSQL, etc.) |
+| Aurora | AWS's high-performance relational database |
+| DynamoDB | Serverless NoSQL key-value database |
+| Redshift | Data warehouse for analytics |
+| ElastiCache | In-memory caching |
+| DMS | Migrate databases to AWS |
+
+#### Networking & Content Delivery
+
+| Service | What it does |
+| --- | --- |
+| VPC | Your private, isolated network in AWS |
+| Route 53 | DNS and domain routing |
+| CloudFront | Content delivery network (CDN) |
+| Direct Connect | Dedicated private connection from on-premises to AWS |
+| Site-to-Site VPN | Encrypted connection over the internet |
+| API Gateway | Create and manage APIs |
+
+**Security groups** = instance-level firewall (stateful) · **Network ACLs** = subnet-level firewall (stateless)
+
+#### Security & Compliance
+
+| Service | What it does |
+| --- | --- |
+| IAM | Users, groups, roles, and permissions |
+| IAM Identity Center | Single sign-on across accounts |
+| Organizations | Manage multiple AWS accounts centrally |
+| Shield | DDoS protection (Standard is free; Advanced is paid) |
+| WAF | Web application firewall (blocks SQL injection, XSS) |
+| GuardDuty | Threat detection from account activity |
+| Inspector | Automated vulnerability scanning |
+| Macie | Finds sensitive data (PII) in S3 |
+| KMS | Manage encryption keys |
+| Secrets Manager | Store and rotate passwords and API keys |
+| Artifact | Download AWS compliance reports |
+| Security Hub | Central view of security alerts |
+
+**Shared Responsibility Model:** AWS = security *of* the cloud (hardware, facilities, global infrastructure) · You = security *in* the cloud (data, IAM, OS patches on EC2, encryption settings)
+
+**IAM best practices:** don't use the root account day to day, enable MFA, grant least privilege
+
+#### Monitoring & Management
+
+| Service | What it does |
+| --- | --- |
+| CloudWatch | Metrics, logs, alarms (performance monitoring) |
+| CloudTrail | Logs who did what (API activity auditing) |
+| Config | Tracks resource configuration changes |
+| Trusted Advisor | Recommendations on cost, security, performance, limits |
+| CloudFormation | Infrastructure as code (templates) |
+| Systems Manager | Manage and patch instances at scale |
+
+**Memory trick:** CloudWatch *watches performance*, CloudTrail *trails users*.
+
+#### Billing, Pricing & Support
+
+| Service | What it does |
+| --- | --- |
+| Pricing Calculator | Estimate costs *before* building |
+| Cost Explorer | Visualize and analyze past spending |
+| Budgets | Set alerts when spending exceeds a threshold |
+| Cost and Usage Report | Most detailed billing data |
+| Consolidated Billing | One bill for multiple accounts (via Organizations) |
+| Free Tier | Always free, 12-month free, and trials |
+
+**Support plans:** Basic (free) → Developer → Business → Enterprise On-Ramp → Enterprise. A **Technical Account Manager (TAM)** comes only with the Enterprise tiers.
+
+#### Migration
+
+- **AWS Migration Hub:** track migrations
+- **Application Migration Service:** lift-and-shift servers
+- **Cloud Adoption Framework (6 perspectives):** Business, People, Governance, Platform, Security, Operations
+- **7 Rs of migration:** Retire, Retain, Rehost, Relocate, Repurchase, Replatform, Refactor
+
+## Topics in Which I Struggled With the Most
+
+I struggled most with Domain 3: Cloud Technology and Services, and Domain 4: Billing, Pricing, and Support. I feel I may have lost easy points simply because I hadn't confidently memorized the main services in each category.
+
+## What I’d Do Differently
+
+I would type out my notes as I go and take the time to organize them for future reference. Right now they're in my notebook, and they vary in length. I plan to go through the modules again so my notes are reusable and easy to refer back to when I review.
+
+## Takeaway
+
+I successfully earned both certifications, and I realized the AWS Solutions Architect – Associate certification could be the final stamp I'm aiming for. Like the AI Practitioner exam, there are NUMEROUS services, and you can't memorize them all. You just need to know the main ones and place them in their categories.

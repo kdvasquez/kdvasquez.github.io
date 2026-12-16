@@ -41,8 +41,8 @@ const socials = [
                   <circle cx="40" cy="40" r="34" /><circle cx="40" cy="40" r="22" stroke-width="1.2" />
                   <path d="M80 22q9-7 18 0t18 0t18 0M82 34q9-7 18 0t18 0t18 0M82 46q9-7 18 0t18 0t18 0M80 58q9-7 18 0t18 0t18 0" />
                 </g>
-                <text x="40" y="37" text-anchor="middle">MONTEREY</text>
-                <text x="40" y="47" text-anchor="middle">BAY, CA</text>
+                <text x="40" y="37" text-anchor="middle">FIGHT</text>
+                <text x="40" y="47" text-anchor="middle">ON</text>
               </svg>
               <a class="stamp" href="https://www.cs.usc.edu/academic-programs/undergrad/computer-engineering-and-computer-science/" target="_blank" rel="noopener noreferrer" aria-label="Explore my USC Computer Engineering and Computer Science program (opens in a new tab)" title="Explore my USC program (opens in a new tab)">
                 <img src="/favicon.png" width="32" height="32" alt="" />
@@ -60,6 +60,7 @@ const socials = [
               {socials.map(({ label, href, icon }) => (
                 <a href={href} aria-label={label} title={label}><Icon name={icon} size={22} /></a>
               ))}
+              <a href="/web-resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)" title="Resume (PDF, opens in a new tab)"><Icon name="ion:document-text-outline" size={22} /></a>
             </nav>
           </div>
         </article>
@@ -80,7 +81,7 @@ const socials = [
   .nav-links > a:not(.postcard-button) { font-weight: 500; padding: 12px 0; }
   .postcard-wrap { --card-tilt: -4deg; --back-tilt: 4deg; position: relative; isolation: isolate; margin: 0 30px; padding: 24px; background: var(--light); }
   .postcard-wrap::before { content: ""; position: absolute; inset: 24px; background: var(--med); transform: rotate(var(--back-tilt)); z-index: -1; border-radius: 3px; animation: backing-in 1s ease-out; }
-  .postcard { background: var(--white); border: 2px solid var(--light); border-radius: 3px; padding: 40px; aspect-ratio: 3 / 2; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); transform: rotate(var(--card-tilt)); box-shadow: 0 10px 30px #0000001a; animation: postcard-in 1s ease-out; transition: transform 300ms ease, box-shadow 300ms ease; }
+  .postcard { cursor: default; background: var(--white); border: 2px solid var(--light); border-radius: 3px; padding: 40px; aspect-ratio: 3 / 2; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); transform: rotate(var(--card-tilt)); box-shadow: 0 10px 30px #0000001a; animation: postcard-in 1s ease-out; transition: transform 300ms ease, box-shadow 300ms ease; }
   @keyframes backing-in { from { transform: rotate(0deg); } to { transform: rotate(var(--back-tilt)); } }
   @keyframes postcard-in { from { transform: rotate(0deg) translateY(8px); } to { transform: rotate(var(--card-tilt)) translateY(0); } }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {

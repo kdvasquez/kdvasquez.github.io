@@ -1,0 +1,111 @@
+---
+title: "How I Passed the AWS AI Practitioner Exam in 4 Days"
+publishDate: 2026-12-09
+description: "Here’s what I studied, what I focused on, and the free resources that got me through the time crunch."
+permalink: "aws-ai-practitioner"
+tags: ["engineering", "aws"]
+cover: "/src/assets/blog/aws/aws-ai-practitioner.jpg"
+---
+
+September 30, 2026 was fast approaching. It was the deadline to redeeming a Pearson VUE promo code for 50% off the AWS Certified AI Practitioner Exam, plus a free AWS Certified Cloud Practitioner exam if I passed the first one. Before I knew it, I had four days left and hadn’t started studying. 
+
+Here’s what I studied, what I focused on, and the free resources that got me through the time crunch.
+
+## My Background (and Why I Took It)
+
+I think it’s always worth sharing your background going into an exam, because what works for one person may not work for another. 
+
+I’m a recent grad with roughly one year of experience using AI on the job, mostly during my year-long internship. I worked primarily in the frontend with some full-stack exposure. I used AI to help design websites, set up my deployment environment, integrate and debug REST API endpoints, and handle architecture planning and explaining. In short terms, it was like the Manager I get to bother with my silly questions anytime without feeling like I’m a bother. 
+
+So when I saw the promo, I couldn’t let the opportunity slide. AI and cloud are two areas of computer science I wanted to go deeper in, especially since so much of what we build now runs in the cloud. An AWS certification felt like a structured way to start.
+
+## **Exam Overview**
+
+- **Format:** 90 minutes, 65 questions (multiple choice and multiple response)
+- **Scoring:** 50 questions are scored, and 15 are unscored. You won’t know which are unscored, so treat every question like it counts.
+- **Passing Score:** 700 on a scale of 100-1000 (pass/fail)
+- **Guessing:** There’s no penalty for guessing, and unanswered questions count as wrong. Never leave a question blank.
+- **Delivery:** Online proctored or at an in-person testing center. I chose online because it was more convenient for me, but in-person would have worked just as well.
+
+The exam covers five domains, weighted by percentage of the scored content:
+
+**Domain 1:** Fundamentals of AI and ML (20%)
+
+**Domain 2:** Fundamentals of GenAI (24%)
+
+**Domain 3:** Applications of Foundation Models (28%)
+
+**Domain 4:** Guidelines for Responsible AI (14%)
+
+**Domain 5:** Security, Compliance, and Governance for AI Solutions (14%)
+
+## Key Takeaways by Domain
+
+### Domain 1: Fundamentals of AI and ML
+
+- Know the differences between AI, ML, deep learning, and generative AI.
+- Supervised vs. unsupervised vs. reinforcement learning, and an example use case for each.
+- The ML lifecycle: data collection → training → evaluation → deployment → monitoring.
+
+### Domain 2: Fundamentals of Generative AI
+
+- Core vocabulary: tokens, embeddings, foundation models, prompts, context windows.
+- Strengths and limitations of GenAI, including hallucinations, cost, and nondeterminism.
+
+### Domain 3: Applications of Foundation Models
+
+- When to use prompt engineering vs. RAG vs. fine-tuning, and the cost/effort tradeoffs of each.
+- Inference parameters like temperature and top-p, and how they change outputs.
+- Amazon Bedrock features: Knowledge Bases (RAG), Agents, Guardrails.
+- How to evaluate models (e.g., ROUGE/BLEU for text, human evaluation).
+
+### Domain 4: Guidelines for Responsible AI
+
+- Bias, fairness, transparency, explainability, and why human review matters.
+- SageMaker Clarify (bias detection/explainability) and Model Cards (documentation).
+
+### Domain 5: Security, Compliance, and Governance
+
+- The shared responsibility model applied to AI.
+- IAM for access, KMS for encryption, Macie for sensitive data, CloudTrail for auditing.
+
+### Cheat Sheet: Match the Service to the Use Case
+
+| Service | What it does |
+| --- | --- |
+| Amazon Bedrock | Access and build with foundation models |
+| Amazon SageMaker AI | Build, train, and deploy your own ML models |
+| Amazon Q | AI assistant for business and developers |
+| Amazon Comprehend | Text analysis (sentiment, entities) |
+| Amazon Rekognition | Image and video analysis |
+| Amazon Textract | Extract text and data from documents |
+| Amazon Transcribe | Speech → text |
+| Amazon Polly | Text → speech |
+| Amazon Translate | Language translation |
+| Amazon Lex | Chatbots and conversational interfaces |
+| Amazon Kendra | Intelligent enterprise search |
+| Amazon Personalize | Recommendations |
+
+## Resources I Used
+
+1. AWS Skill Builder: [AWS Artificial Intelligence Practitioner Learning Plan](https://skillbuilder.aws/learning-plan/G8ENMJ5QBE/aws-artificial-intelligence-practitioner-learning-plan/SU2A1EJM1A) 
+2. [AWS Official Practice Question Set](https://skillbuilder.aws/learn/4URFGY63KV/official-practice-question-set-aws-certified-ai-practitioner--aifc01--english/FVG43Y1PAX) (Official, free, part of the [Exam Prep Plan](https://skillbuilder.aws/learning-plan/3NRN71QZR2/exam-prep-plan-aws-certified-ai-practitioner-aifc01--english/FBV4STG94B)) 
+3. An [Interactive Question Bank/Exam Set](https://awscertification.dorcher.com/) by [Anthony Rios](https://www.linkedin.com/in/anthonyriossanchez/), a Data Engineer at RIMAC
+
+I went through all eight trainings in the AI Practitioner Learning Plan and relied heavily on the knowledge questions to check my understanding. I went over these questions twice: once while completing each training, and again when reviewing all of the trainings at once. Anthony's question bank defaults to Spanish, but you can translate it to English with Google Translate in the upper corner. A LinkedIn connection led me to his question bank through my feed, and it proved to be a major blessing.
+
+## Topics in Which I Struggled With the Most
+
+I can't tell you exactly which concepts showed up most, because the exam goes by fast. I can tell you where I struggled: **Applications of Foundation Models (Domain 3)**.  It's also the most heavily weighted domain, so if I were starting over, that's where I'd spend extra time alongside mastering your fundamentals of GenAI. 
+
+## What I’d Do Differently
+
+I would give myself at least two weeks of daily studying instead of cramming into 8–12 hour sessions. It was exhausting, and I had to skim the last training modules.
+
+It got worse the night before. I'd paid $50 and didn't want it to go to waste, but I still felt unsure at 10 PM with a 7:30 AM exam. So I studied through the night and got about two hours of sleep. Then I sat in the check-in queue for 30 minutes, which I could have avoided by checking in early.
+
+But it wasn't for nothing. I passed, hallelujah! :)
+
+## Takeaway
+
+AWS has a huge number of services, and you can't memorize every detail of each one. You don't need to. Focus on the most common ones, and tie each service name to a keyword or use case (e.g., *Textract → extract text from documents*, *Polly → speaks*) so it clicks the moment you see it on the exam.

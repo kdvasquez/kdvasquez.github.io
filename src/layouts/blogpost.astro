@@ -32,7 +32,7 @@ const permalink = `/blog/${frontmatter.permalink}`;
         <h1>{title}</h1>
         <span class="date">{formatDate}</span>
       </header>
-      <div>
+      <div class="post">
         <slot />
       </div>
       <ButtonBar>
@@ -49,5 +49,31 @@ const permalink = `/blog/${frontmatter.permalink}`;
 
   .header {
     margin-bottom: var(--bottommargin);
+  }
+
+  .post :global(table) {
+    width: 100%;
+    margin-bottom: var(--bottommargin);
+    border-collapse: collapse;
+    background: var(--white);
+    box-shadow: var(--smalldrop);
+  }
+
+  .post :global(th),
+  .post :global(td) {
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--light);
+  }
+
+  .post :global(th) {
+    background: var(--light);
+    color: var(--med);
+  }
+
+  .post :global(td:first-child) {
+    width: 34%;
+    font-weight: 600;
   }
 </style>

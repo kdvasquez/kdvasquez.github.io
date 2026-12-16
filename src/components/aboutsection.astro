@@ -1,0 +1,203 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Socials from "@components/socials.astro";
+import headshot from "@assets/headshot.jpeg";
+
+interface Props { headingLevel?: "h1" | "h2" }
+const { headingLevel: Heading = "h2" } = Astro.props;
+
+interface Job {
+  company: string;
+  site?: string;
+  role: string;
+  when: string;
+  intro?: string;
+  points: string[];
+  tags?: string[];
+  links?: { label: string; href: string }[];
+}
+const experience: { title: string; jobs: Job[] }[] = [
+  {
+    title: "Where I've worked",
+    jobs: [
+      {
+        company: "Digital NEST",
+        site: "https://digitalnest.org/",
+        role: "Software Developer Associate",
+        when: "Nov 2026 - Present",
+        points: ["Joining a nonprofit development team that builds web apps for clients."],
+      },
+      {
+        company: "Platia",
+        site: "https://platia.app",
+        role: "Software Engineer Intern",
+        when: "Sep 2025 - Sep 2026",
+        intro: "A fintech startup serving rural Latin America. I worked on the Platia Pay and Office Web teams.",
+        points: [
+          "Upgraded Office Web, a financial operations dashboard, to Angular 19 without losing existing functionality.",
+          "Cut runtime dependencies from 49 to 13 and components from 81 to 31 by combining four styling systems into two.",
+          "Built 70+ REST API integrations for payments, wallets, accounts, and transactions across two apps.",
+          "Set up CI/CD pipelines with separate builds for each environment and Cloudflare Workers deployments.",
+        ],
+        tags: ["Angular", "Svelte", "TypeScript", "Tailwind CSS", "Docker", "Cloudflare Workers"],
+        links: [
+          { label: "Office Web case study", href: "/projects/office" },
+          { label: "Platia Pay case study", href: "/projects/merchant" },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Research & teaching",
+    jobs: [
+      {
+        company: "Public school district",
+        role: "Substitute Teacher (part-time)",
+        when: "Nov 2026 - Present",
+        points: ["Lead K-6 classrooms of 15-20 students across 4 schools in math, ELA, and reading."],
+      },
+      {
+        company: "HeyTutor",
+        role: "Academic Tutor",
+        when: "Sep 2025 - Jun 2026",
+        points: ["Tutored 15+ students in grades 3-5 in English and math, leading groups of 5 and adjusting the pace to each group."],
+      },
+      {
+        company: "USC ANRG Summer Research Academy",
+        role: "Undergraduate Researcher",
+        when: "May 2023 - Aug 2023",
+        points: ["Studied how ChatGPT could guide students through linear equation word problems, and co-authored an abstract accepted to the IFoRE 2023 Research Forum."],
+        links: [
+          { label: "Read the abstract", href: "/portfolio-images/abstract.png" },
+          { label: "See the poster", href: "/portfolio-images/research-2023poster.png" },
+        ],
+      },
+    ],
+  },
+];
+const skills = [
+  { label: "Languages", items: "Python, JavaScript, TypeScript, Swift, HTML/CSS, Spanish" },
+  { label: "Frameworks & tools", items: "Angular, Svelte, SwiftUI, Firebase, Astro, MongoDB, Docker, Git" },
+  { label: "Certifications", items: "AWS Certified AI Practitioner, AWS Certified Cloud Practitioner" },
+];
+---
+
+<section id="about" class="about" aria-labelledby="about-title">
+  <aside class="sidebar">
+    <div class="wrap">
+      <div class="rectangle"></div>
+      <Image class="headshot" src={headshot} width="800" alt="Karla Vasquez headshot" />
+      <div class="fun-fact">
+        <p>
+          On <b>Christ solid rock I stand,</b> all other ground is sinking sand ✌️
+        </p>
+      </div>
+    </div>
+    <Socials resume />
+  </aside>
+
+  <div class="content">
+    <Heading id="about-title" class="title">Greetings!</Heading>
+    <div class="bio">
+      <p>
+        I'm Karla, a software engineer who builds web and iOS apps. I graduated from the <a href="https://usc.edu" target="_blank">University of Southern California</a> in Computer Engineering and Computer Science <a href="https://www.cs.usc.edu/academic-programs/undergrad/computer-engineering-and-computer-science/" target="_blank">(CECS)</a> where I worked across hardware and software, from embedded C to full-stack web apps, before finding my focus in frontend development.
+      </p>
+      <p>
+        I moved around the U.S. as a kid and eventually grew up in a small town in the Monterey Bay Area, where a close-knit community sparked my love for learning. Math first drew me to engineering. What kept me there was seeing that software can go anywhere, from a website for a local <a href="https://iddpmisoledad.netlify.app/" target="_blank" rel="noopener noreferrer">church</a> to the financial tools I built at <a href="https://platia.app" target="_blank" rel="noopener noreferrer">Platia</a>, and believing that where you come from shouldn't limit what you can achieve.
+      </p>
+      <p>
+        Today I'm a Software Developer Associate at <a href="https://digitalnest.org/" target="_blank" rel="noopener noreferrer">Digital NEST</a>, building web apps for nonprofit clients. I also substitute-teach elementary classrooms, which keeps me thinking about the people on the other side of the screen.
+      </p>
+      <p>
+        Outside of work, I read, write, swim, and keep my 1500+ day Duolingo streak alive on the way to becoming trilingual. Open to full-time entry-level SWE roles to keep growing in my career!
+      </p>
+    </div>
+
+    {experience.map(({ title, jobs }) => (
+      <div class="group">
+        <h3 class="group-title">{title}</h3>
+        {jobs.map(({ company, site, role, when, intro, points, tags = [], links = [] }) => (
+          <article class="job">
+            <p class="when">{when}</p>
+            <h4>{site ? <a href={site} target="_blank" rel="noopener noreferrer">{company}</a> : company}</h4>
+            <p class="job-role">{role}</p>
+            {intro && <p class="detail">{intro}</p>}
+            {points.length > 1
+              ? <ul class="points">{points.map((point) => <li>{point}</li>)}</ul>
+              : <p class="detail">{points[0]}</p>}
+            {tags.length > 0 && <ul class="tags" aria-label="Technologies used">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+            {links.length > 0 && <p class="job-links">{links.map(({ label, href }) => <a href={href}>{label} <Icon name="ion:arrow-forward" size={15} /></a>)}</p>}
+          </article>
+        ))}
+      </div>
+    ))}
+
+    <div class="group">
+      <h3 class="group-title">What I work with</h3>
+      <dl class="skills">
+        {skills.map(({ label, items }) => <div class="skill-row"><dt>{label}</dt><dd>{items}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  .about {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 24px 0 0;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 72px;
+    font-size: 16px;
+    letter-spacing: 0;
+
+    :where(h3, h4, p, ul, dl, dd) { margin: 0; }
+  }
+
+  .sidebar { position: sticky; top: 144px; align-self: start; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+  .wrap { position: relative; isolation: isolate; width: 100%; }
+  .rectangle { position: absolute; inset: 0; background: var(--light); z-index: -1; transform: rotate(6deg); }
+  .headshot { display: block; width: 100%; height: auto; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+
+  .fun-fact {
+    position: absolute; left: 5rem; bottom: -2rem; width: 16rem; padding: 1rem; z-index: 2;
+    background: var(--white); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); transform: rotate(3deg); text-align: center;
+    opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .wrap:hover .fun-fact { opacity: 1; visibility: visible; }
+
+  .content { padding-bottom: 96px; }
+  .title { margin: 0 0 24px; font-size: 32px; line-height: 1.2; }
+  .bio p { line-height: 1.65; }
+  .about .bio p + p { margin-top: 20px; }
+
+  .group { margin-top: 56px; }
+  .group-title { font-size: 22px; padding-bottom: 14px; }
+  .job, .skill-row { padding: 22px 0; border-top: 2px dashed var(--light); }
+  .about .job h4 { font-size: 18px; margin: 4px 0 2px; }
+  .when { font-size: 14px; }
+  .job-role { font-weight: 600; color: var(--med); }
+  .job .detail { margin-top: 8px; line-height: 1.55; }
+  .job .points { margin-top: 8px; padding-left: 20px; line-height: 1.5; }
+  .points li { margin: 0 0 6px; }
+
+  .job .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 14px; padding: 0; }
+  .tags li { margin: 0; padding: 3px 10px; border-radius: 8px; background: var(--light); color: var(--med); font-size: 14px; font-weight: 600; }
+  .job-links { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 14px; }
+
+  .job-links a { display: inline-flex; align-items: center; gap: 6px; }
+
+  .skill-row { padding: 14px 0; display: grid; grid-template-columns: 170px 1fr; gap: 4px 16px; }
+  .skill-row dt { font-weight: 700; }
+
+  @media (max-width: 760px) {
+    .about { grid-template-columns: 1fr; gap: 48px; padding: 8px 0 0; }
+    .content { padding-bottom: 64px; }
+    .sidebar { position: static; }
+    .wrap { max-width: 240px; }
+    .skill-row { grid-template-columns: 1fr; }
+  }
+</style>

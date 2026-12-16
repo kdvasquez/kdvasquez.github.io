@@ -1,141 +1,128 @@
+
 ---
 title: "My First Year as a New Grad Engineer"
-publishDate: 2026-08-22
-description: "Reflections on my first year after USC: learning frontend engineering at Platia, tutoring elementary students, and finding confidence along the way."
+publishDate: 2026-10-01
+description: "Reflections on my first year after USC, unexpected opportunities, and finding my footing as an engineer."
 permalink: "first-year"
 tags: ["engineering", "reflections"]
-cover: "/src/assets/blog/first-year.jpg"
+cover: "/src/assets/blog/first-year/firstyear.jpg"
 ---
+import BlogImage from "@components/blogimage.astro";
+import firstyear from "@assets/blog/first-year/firstyear.jpg"
+import boss from "@assets/blog/first-year/boss.png"
+import colleague from "@assets/blog/first-year/colleague.png"
 
-Looking back, I don't think I fully appreciated how much I grew in the past year because I did not stop to write any of it down.
+<BlogImage src={firstyear} alt="Cafe Study Sesh" />
+
+Looking back, I don't think I fully appreciated how much I grew in the past year because I never stopped to write any of it down.
 
 Between internship work, tutoring, portfolio projects, and the looming pressure of full-time job applications, the months blurred together.
 
 So this is my attempt to start documenting it.
 
----
+## An unexpected beginning
 
-After graduating USC, I felt more sad than happy about the accomplishment that is graduation. I was a new grad with no job offer and no internship experience. I had many projects, but no clarity in what branch I wanted to merge into (no pun intended).
+When I graduated from USC in May 2025, I felt more sad than happy about what was supposed to be one of my biggest accomplishments.
 
-Like many new graduates entering tech in 2025, I quickly learned that the transition from student to engineer is less of a straight line and more of a series of pivots, unexpected opportunities, and continuous learning.
+I was a new grad with no job offer and no prior internship experience. I had plenty of projects under my belt, but little clarity on what branch of engineering I wanted to merge into (no pun intended).
 
-I was internally shouting for an opportunity, whatever it be, to help me find clarity, and somehow, it did. Someone close to me connected me to the opportunity that I genuinely consider a blessing: my first internship at a Peruvian startup called Platia.
+I was internally shouting for an opportunity, whatever it might be, to help me find some direction.
 
-As someone with roots in Peru, there was something meaningful about my first professional engineering work contributing to technology being built for communities in my home country. Platia's mission is to expand digital payments and financial services to underserved and rural communities in Peru while navigating the realities of financial regulation, changing markets, and rapidly evolving technology. It was my first glimpse into fintech, and banking solutions in Peru work quite differently from the United States, I soon found out.
+And one came.
 
-For the first half of my time there, I worked on modernizing internal administrative tools, helping migrate an aging Angular 16 codebase toward Angular 19. I had never worked professionally with Angular before, so a large part of my job initially involved learning the framework itself. I was given the time and trust to study the documentation, take courses, and start essentially from scratch following a new design on Figma. It was also AI’s peak, so I was fascinated how the days of trying to position a component or customize it the right way  were long gone as it could be generated instantly. Although I had started with ChatGPT, Claude was my first trusted bestie for the ride (win for design).
+Through someone close to me, I was connected to what I genuinely consider a blessing: my first engineering internship at a Peruvian fintech startup called Platia.
 
-Overtime, my responsibilities ranged from:
+As someone with roots in Peru, there was something particularly meaningful about my first professional engineering experience contributing to technology being built for communities in a country so close to my heart.
 
-- Frontend Design implementation
-- Integrating and testing authentication flows and payment systems.
-- Documenting codebase ReadMe’s
-- Researching frontend frameworks, plugins, and tech stacks
+Platia works toward expanding access to digital payments and financial services in underserved and rural communities in Peru. It was my introduction to fintech, and I quickly discovered just how differently banking solutions operate in Peru compared to the United States.
 
-## Learning how engineering teams communicate
+## Becoming an engineer outside the classroom
 
-One of the biggest surprises had very little to do with programming.
+My first few months at Platia consisted largely of learning Angular and helping modernize internal administrative tools, migrating an existing Angular 16 codebase toward Angular 19.
 
-I learned how important communication is.
+I was given the time and trust to read documentation, take courses, and essentially start from scratch following a new design in Figma.
 
-I learned to verify my work before escalating issues, gather evidence before asking questions, and communicate clearly enough that teammates could quickly understand what I had already tested and where I thought the problem might be.
+It was also an interesting time to enter the industry, with AI rapidly changing how developers worked. I was fascinated by how quickly I could prototype components that would have previously taken me hours. Although I started with ChatGPT, Claude became my first trusted bestie for the ride (a win for design).
 
-As someone naturally quieter in team settings, this was challenging, and even more so when the primary language was Spanish. I am fluent, but given how a lot of communication is done through messaging, I found myself having to input my draft into Chat to help it be nice and clean with all the accents properly added, and get my inquiry across.
+Of course, generating code and understanding it were two very different things.
 
-There were many moments where I worried that I wasn't explaining technical problems clearly enough, especially when debugging issues that lived somewhere between the frontend and backend.
+As the months went by, I found myself implementing designs, integrating and testing authentication and payment flows, working with deployments, documenting codebases, and becoming increasingly familiar with REST APIs.
 
-A 401 Unauthorized error might be authentication.
+The browser's network tab became my second home.
 
-A 500 Internal Server Error might be backend.
+Oh, the number of 401s, 403s, 404s, and 500s I encountered.
 
-Sometimes it was the frontend after all.
+What surprised me was how much I enjoyed tracing requests, understanding authentication, and figuring out how different parts of a system communicated with one another.
 
-I felt bad whenever I had to say it the problem wasn’t on my end (silent blame game between frontend and backend). But learning how to narrow down possibilities and communicate findings and set aside my overthinking became just as important as writing code.
+But perhaps the biggest learning curve had very little to do with programming.
 
-## Learning how software gets built outside the classroom
+It was communication.
 
-School projects taught me how to program.
+As someone naturally quieter in team settings, I had to learn to speak up, ask better questions, and communicate my findings clearly. And while I am fluent in Spanish, working in a language I had never studied engineering in added another layer to the experience.
 
-Professional work taught me how software actually gets shipped.
+ChatGPT also became my unofficial Spanish proofreader. I wanted my technical inquiries to make sense, with all my little accents in the right places.
 
-I learned Git workflows, development versus production environments, API contracts, authentication systems, and the realities of integrating with services that are still actively being developed.
+I remember overthinking how to communicate that an issue appeared to be on the backend without sounding like I was pointing fingers (the silent frontend vs. backend blame game).
 
-Browser developer tools quickly became some of my most-used tools:
+Over time, I learned to verify my work, gather evidence, and trust my own observations. Debugging wasn't about whose fault something was, but about figuring it out together.
 
-- Network tabs
-- Console logs
-- API responses
-- HTTP status codes
+School taught me how to program. Platia gave me my first glimpse into how software actually gets built, shipped, and maintained.
 
-I became very familiar with 401s, 403s, 404s, and 500s.
+## Meanwhile, in an elementary school...
 
-I learned to work with REST APIs through tools like APIdog and gradually became more comfortable tracing problems through requests, parameters, tokens, and response payloads.
+To balance remote work — and because I was admittedly getting restless spending all day indoors — I picked up a part-time position as an after-school tutor through HeyTutor.
 
-## Learning alongside AI
+My days went from debugging authentication flows to helping elementary students understand fractions.
 
-Another interesting part of entering the industry in 2025 is that learning how to use AI effectively became part of the job itself.
+And surprisingly, the two weren't all that different.
 
-I experimented with different models and tools, each with different strengths and weaknesses depending on the task.
+If a concept was too advanced for a third grader, I had to find another way to explain it. In engineering, I was often the one asking ChatGPT to explain something to me like I was five.
 
-More importantly, I learned that AI works best when paired with engineering judgment.
+Teaching gave me back a confidence I hadn't realized I had lost during the uncertainty of the new grad job search. I became more comfortable speaking, leading groups, thinking on my feet, and balancing kindness with authority.
 
-Sometimes the correct move was asking better questions.
+I even found myself working alongside childhood classmates I hadn't seen in years.
 
-Sometimes it was reading documentation.
+What started as an excuse to get out of the house became one of the most meaningful parts of my year. By the end of the school year, saying goodbye to my students was harder than I had anticipated.
 
-Sometimes it was stepping away from the computer entirely and returning later with fresh eyes.
+## Beyond the screen
 
-## Learning about fintech in Peru
+During the summer of 2026, I made my way to Peru for a quick trip.
 
-Before Platia, I had never spent much time thinking about how payment systems actually work.
+After months of virtual meetings, messages, and shared screens, I finally got to meet my manager and colleague in person!
 
-Working on products designed for underserved communities gave me a new appreciation for how infrastructure shapes opportunity.
+<BlogImage src={boss} alt="My Manager" />
+<BlogImage src={colleague} alt="My Colleague" />
 
-Features that feel ordinary in major cities can still be inaccessible in rural areas (e.g banks charge a lot for the usage of credit cards).
+It's funny how you can spend so much of your everyday life working alongside people you've never physically met.
 
-Building financial tools for those environments means balancing usability, trust, regulation, security, and business realities all at once.
+Beyond the technical experience, I formed good bonds throughout my year-long internship at Platia and even walked away with a new friend!
 
-It was my first exposure to fintech, and it made me appreciate how much engineering exists beyond the code itself.
+Another unexpected highlight before my internship concluded was attending the North America WeAreDevelopers 2026 conference.
 
----
+Someone in my LinkedIn network had reposted a giveaway for two free tickets. Nearly 24 hours had passed, so I figured I had probably missed my chance.
 
-To balance remote work — and because I was admittedly getting restless spending all day indoors — I also picked up a part-time position as an after-school tutor through HeyTutor.
+Turns out, I was the first to claim one!
 
-I taught elementary students across multiple grade levels, adapting lessons to students who learned at very different speeds and in very different ways.
+I got to do a bit of networking, meet some folks from GitHub, and collect a lot of cool merch.
 
-Surprisingly, tutoring strengthened many of the same skills I was developing as an engineer.
+Needless to say, I went representing Platia on my little name tag. Core memory.
 
-Teaching forced me to explain ideas clearly.
 
-To adjust explanations when something wasn't working.
-
-To think quickly.
-
-To communicate with intention.
-
-If a concept was too advanced for a third grader, I had to find another way to explain it.
-
-Software engineering often feels surprisingly similar (the concept is too advanced for me and I ask Chat to explain it to me like a baby).
-
-Teaching also gave me back a confidence that I didn't realize I had lost during the uncertainty of the new graduate job search.
-
-I became more comfortable speaking, leading groups, managing classrooms, and balancing kindness with authority.
-
-I worked with school administrators, program coordinators, and fellow tutors, including reconnecting with classmates (who were my colleagues at the school I tutored at) I hadn't seen since childhood.
-
-By the end of the school year, saying goodbye to my students was harder than I expected.
-
----
+## A year of figuring things out
 
 If my first year after graduation taught me anything, it's that growth rarely looks dramatic while it's happening.
 
 It looks like debugging authentication issues for three hours.
 
-It looks like translating technical questions into another language.
+It looks like overthinking a technical question in Spanish.
 
 It looks like learning an unfamiliar framework one week and presenting a feature demo the next.
 
 It looks like helping a fourth grader finally understand fractions after twenty minutes of trying different explanations.
+
+I think I spent so much of my first year worrying about where I was supposed to be that I forgot to appreciate where I actually was.
+
+I'm still figuring out what kind of engineer I want to become. But I have a little more clarity, a little more confidence, and a lot of gratitude for the opportunities and people God placed along the way.
 
 None of it looked quite like what I imagined when I graduated.
 
